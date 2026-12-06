@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d15">
+  <meta name="description" content="Compare Newtonian gravity and general relativity in an interactive simulator.">
+  <title>Gravity Lab · Gravity Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="physics.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5.5" transform="rotate(-34 12 12)"/><circle cx="19.3" cy="5.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-hole" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M6 9c-3.5 2.2-5.2 4.7-4.5 6.1 1 2.1 6.6 1.6 12.5-1.1 5.9-2.7 9.7-6.2 8.6-8.3-.6-1.3-3.7-1.3-7.6-.2"/></symbol>
+    <symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5.5 8.5c4-2.1 8.9-2.4 14-.5M4.2 13c5.7-1.5 11.4-.8 15.3 1.3M7 18.2c2.8-.7 6.5-.5 9.9.1"/></symbol>
+    <symbol id="i-light" viewBox="0 0 24 24"><path d="M3 18c6 0 8-3.6 8-8 0-3.3 2.4-4.5 5.1-4.5H21M3 22c8 0 12-4.9 12-10 0-2.1 1.2-2.5 3.1-2.5H21M3 14c3 0 4-1.8 4-4 0-5.1 3.8-8 9.1-8H21"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5.8c-2.7-2.3-6-2.5-9-1.4v14c3-1.1 6.3-.9 9 1.4 2.7-2.3 6-2.5 9-1.4v-14c-3-1.1-6.3-.9-9 1.4Zm0 0v14"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16M15 4v16"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13" stroke-width="2.7"/></symbol>
+    <symbol id="i-step" viewBox="0 0 24 24"><path d="m5.5 5.5 11 6.5-11 6.5Zm13.5 0v13"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-center" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 15.5C8 13.5 5 12.8 5 9a7 7 0 1 1 14 0c0 3.8-3 4.5-3.5 6.5Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2.2 2.2M10 9l1.5 1.5M13 6l2.2 2.2"/></symbol>
+    <symbol id="i-shift" viewBox="0 0 24 24"><path d="M6 16a7 7 0 1 1 10 2.6M6 16v-5m0 5h5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#i-orbit"/></svg></span>Gravity Lab</div>
+      <nav class="lab-nav" aria-label="Physics labs">
+        <a href="index.html" aria-current="page">Gravity &amp; relativity</a>
+        <a href="everyday.html">Everyday physics</a>
+      </nav>
+      <button id="open-guide" class="guide-button" type="button"><svg class="icon"><use href="#i-book"/></svg> How it works</button>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Gravity Simulator</h1>
+      <p>Explore how Newton and Einstein predict motion in the same universe.</p>
+    </section>
+
+    <div class="dashboard">
+      <aside class="card settings" aria-labelledby="experiment-title">
+        <h2 id="experiment-title">Experiment</h2>
+        <div class="experiment-list" role="group" aria-label="Choose an experiment">
+          <button class="experiment active" data-experiment="orbit" aria-pressed="true" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#i-hole"/></svg></span>
+            <span class="experiment-copy"><strong>Black hole orbit</strong><small>Orbits in strong gravity</small></span>
+            <span class="selection-mark" aria-hidden="true"></span>
+          </button>
+          <button class="experiment" data-experiment="mercury" aria-pressed="false" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#i-planet"/></svg></span>
+            <span class="experiment-copy"><strong>Mercury’s orbit</strong><small>A planet’s shifting path</small></span>
+            <span class="selection-mark" aria-hidden="true"></span>
+          </button>
+          <button class="experiment" data-experiment="light" aria-pressed="false" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#i-light"/></svg></span>
+            <span class="experiment-copy"><strong>Light bending</strong><small>A ray passing a black hole</small></span>
+            <span class="selection-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="parameters">
+          <div class="section-heading">
+            <h2><svg class="icon"><use href="#i-sliders"/></svg> Initial conditions</h2>
+            <button id="reset-parameters" class="text-button" type="button">Reset</button>
+          </div>
+          <div id="parameters-fields" class="fields"></div>
+        </div>
+        <div class="settings-note">Changing a value starts a new simulation.</div>
+      </aside>
+
+      <div class="results">
+        <section class="card viewer" aria-labelledby="view-title">
+          <div class="viewer-header">
+            <div>
+              <h2 id="view-title">Orbit visualization</h2>
+              <p id="view-subtitle">An angled view of the orbital plane</p>
+            </div>
+            <div class="segments" role="group" aria-label="Gravity model">
+              <button type="button" class="active" data-mode="compare" aria-pressed="true">Compare</button>
+              <button type="button" data-mode="newton" aria-pressed="false">Newton</button>
+              <button type="button" data-mode="einstein" aria-pressed="false">Einstein</button>
+            </div>
+          </div>
+
+          <div id="plot" class="plot">
+            <canvas id="orbit-canvas" role="img" aria-label="Projected trajectories for both gravity models. Path measurements appear below."></canvas>
+            <div class="legend" aria-label="Trajectory colors">
+              <div id="legend-newton"><span class="legend-stroke newton-stroke"></span><span id="newton-label">Newtonian</span></div>
+              <div id="legend-einstein"><span class="legend-stroke einstein-stroke"></span><span>General relativity</span></div>
+            </div>
+            <div class="zoom-controls" role="group" aria-label="Plot view">
+              <button id="zoom-in" class="icon-button" type="button" title="Zoom in" aria-label="Zoom in"><svg class="icon"><use href="#i-plus"/></svg></button>
+              <button id="zoom-out" class="icon-button" type="button" title="Zoom out" aria-label="Zoom out"><svg class="icon"><use href="#i-minus"/></svg></button>
+              <button id="reset-view" class="icon-button" type="button" title="Reset view" aria-label="Reset view"><svg class="icon"><use href="#i-center"/></svg></button>
+            </div>
+            <div class="plot-bottom">
+              <span class="scale"><span id="scale-line"></span><span id="scale-label"></span></span>
+              <button id="grid-button" class="grid-button" type="button" title="Toggle grid" aria-label="Show grid" aria-pressed="true"><svg class="icon"><use href="#i-grid"/></svg><span>Grid</span></button>
+            </div>
+          </div>
+
+          <div class="transport" role="group" aria-label="Playback controls">
+            <div class="transport-buttons">
+              <button id="play-button" class="play-button" type="button" aria-label="Play" title="Play (Space)"><svg class="icon"><use id="play-icon" href="#i-play"/></svg><span id="play-text">Play</span></button>
+              <button id="restart-button" class="icon-button" type="button" title="Restart" aria-label="Restart"><svg class="icon"><use href="#i-reset"/></svg></button>
+              <button id="step-button" class="icon-button" type="button" title="Step forward" aria-label="Step forward"><svg class="icon"><use href="#i-step"/></svg></button>
+            </div>
+            <div class="timeline">
+              <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Simulation time">
+              <output id="time-display" for="timeline">0.00 ms</output>
+            </div>
+            <label class="speed-select" title="Playback speed">
+              <select id="playback-rate" aria-label="Playback speed">
+                <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+              </select>
+              <svg class="icon"><use href="#i-chevron"/></svg>
+            </label>
+          </div>
+        </section>
+
+        <section class="metrics" aria-label="Simulation readouts">
+          <article class="card metric">
+            <h3><svg class="icon"><use href="#i-ruler"/></svg> Closest approach</h3>
+            <p id="metric-distance" class="metric-value"></p>
+            <p id="metric-distance-note" class="metric-note"></p>
+          </article>
+          <article class="card metric">
+            <h3><svg class="icon"><use id="metric-effect-icon" href="#i-shift"/></svg><span id="metric-effect-title">Orbit shift</span></h3>
+            <p id="metric-effect" class="metric-value"></p>
+            <p id="metric-effect-note" class="metric-note"></p>
+          </article>
+          <article class="card metric">
+            <h3><svg class="icon"><use id="metric-clock-icon" href="#i-clock"/></svg><span id="metric-clock-title">Probe clock rate</span></h3>
+            <p id="metric-clock" class="metric-value"></p>
+            <p id="metric-clock-note" class="metric-note"></p>
+          </article>
+        </section>
+      </div>
+    </div>
+
+    <section class="notice" aria-labelledby="notice-title">
+      <div class="notice-icon"><svg class="icon"><use href="#i-bulb"/></svg></div>
+      <div><h2 id="notice-title">What to notice</h2><p id="notice-copy"></p></div>
+    </section>
+    <footer class="footer"><span>Gravity Lab</span><span>Newtonian gravity · Schwarzschild spacetime</span></footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <div class="dialog-header">
+      <h2 id="guide-title">How it works</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close guide"><svg class="icon"><use href="#i-close"/></svg></button></form>
+    </div>
+    <div class="dialog-body">
+      <p>Both models launch from the same place with the same local speed and direction. The dots show where each model puts the probe or light ray at the same time on a distant observer’s clock.</p>
+      <div class="guide-card"><h3><span class="legend-stroke newton-stroke"></span> Newtonian gravity</h3><p>Gravity pulls objects toward the center. A bound orbit around a single isolated mass repeats the same ellipse. The light experiment uses a classical particle launched at light speed for comparison.</p></div>
+      <div class="guide-card"><h3><span class="legend-stroke einstein-stroke"></span> General relativity</h3><p>Mass curves spacetime. Flying objects and light follow paths through that curved spacetime. Close to a black hole, the nearest point of an orbit can shift sharply on each pass, and a probe’s clock can tick more slowly than a distant clock.</p></div>
+      <h3>Reading the measurements</h3>
+      <p>Compare mode shows Einstein’s measurements first, with Newton’s below where applicable. Closest approach is the smallest distance along each plotted path. Orbit shift is the change in direction between closest passes after removing one full turn. For light, heading change is measured between launch and the exit of the plot. A ray near the event horizon stops just outside it in this distant-time view.</p>
+      <h3>Model and units</h3>
+      <p>The simulation uses a small test object around one spherical, non-rotating mass. The artwork is illustrative. M☉ is the Sun’s mass and c is the speed of light. Mercury’s default conditions approximate its orbit around an isolated Sun.</p>
+      <p class="dialog-source"><a href="https://arxiv.org/abs/gr-qc/9712019" target="_blank" rel="noopener noreferrer">Schwarzschild geodesics in Sean Carroll’s lecture notes</a></p>
+    </div>
+  </dialog>
+</body>
+</html>

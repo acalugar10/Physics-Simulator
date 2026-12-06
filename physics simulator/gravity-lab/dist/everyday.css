@@ -1,0 +1,88 @@
+.everyday {
+  --force-weight: #c2a6ff;
+  --force-normal: #69dbf1;
+  --force-friction: #ffbf76;
+  --force-push: #a6e681;
+  --force-drag: #ffad83;
+  --force-net: #8af1cc;
+}
+.everyday .lab-nav a[aria-current="page"] { color: #abf2df; background: #193934; border-color: #356259; }
+.everyday-dashboard { grid-template-columns: minmax(278px, 295px) minmax(0, 1fr); }
+.motion-jump { display: none; }
+#problem-title, #motion-title { scroll-margin-top: 14px; }
+.everyday .experiment.active { border-color: #4c9c8c; background: #193631; }
+.everyday .experiment.active .experiment-icon { color: #a7f3dc; background: #295148; }
+.everyday .experiment.active .selection-mark { background: #94eed7; border-color: #bafbe8; box-shadow: 0 0 9px #78dfbe70; }
+.everyday .experiment:hover { border-color: #4c8078; }
+.everyday .settings-note { margin-bottom: 0; line-height: 1.45; }
+.motion-viewer .viewer-header { min-height: 69px; }
+.motion-status { display: inline-flex; align-items: center; border: 1px solid #33564c; border-radius: 7px; padding: 4px 9px; background: #172e2b; color: #a6edda; font: 600 .8125rem/1.4 var(--mono); white-space: nowrap; }
+.motion-status.balanced { color: #d3d8e8; border-color: #424a60; background: #202536; }
+.motion-board { display: grid; grid-template-columns: minmax(0, 1fr) clamp(185px, 16.15vw, 237px); gap: 10px 12px; margin: 0 13px; }
+.motion-stage { height: clamp(355px, min(33vw, 47vh), 445px); background: #0c151c; border: 1px solid #2b3a47; border-radius: 8px; position: relative; overflow: hidden; }
+.motion-stage canvas { display: block; width: 100%; height: 100%; }
+.diagram-options { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
+.diagram-toggle { display: flex; align-items: center; gap: 5px; border: 1px solid #2e454e; padding: 4px 7px; background: #0f1b24ef; color: #c4dbdc; border-radius: 6px; font-size: .8125rem; cursor: pointer; pointer-events: auto; }
+.diagram-toggle input { accent-color: #82dcc6; margin: 0; width: 14px; height: 14px; }
+.diagram-toggle:has(input:disabled) { opacity: .65; cursor: default; }
+.motion-scale { position: absolute; bottom: 12px; left: 12px; display: grid; gap: 4px; color: #a9c6c8; font: .75rem var(--mono); pointer-events: none; }
+#motion-scale-line { height: 5px; border-width: 0 1px 1px; border-style: solid; border-color: #74999c; }
+.motion-forces { padding: 11px 12px; min-width: 0; background: #101824; border-radius: 8px; border: 1px solid #2a3a4b; align-self: stretch; }
+.motion-forces h3 { margin: 0; font-size: .9375rem; line-height: 1.4; letter-spacing: -.01em; }
+.force-intro { margin: 3px 0 5px; color: var(--muted); font-size: .8125rem; line-height: 1.3; }
+.force-list { margin: 0; }
+.force-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 5px; padding: 9px 0; border-bottom: 1px solid #263243; }
+.force-row dt { display: flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 610; line-height: 1.2; }
+.force-row dd { margin: 0; }
+.force-size { color: var(--force-color); font: 600 .8125rem/1.4 var(--mono); white-space: nowrap; }
+.force-row .force-direction { grid-column: 1 / -1; color: var(--muted); margin: 3px 0 0 16px; font-size: .8125rem; line-height: 1.2; }
+.force-swatch { width: 10px; height: 3px; background: var(--force-color); border-radius: 2px; flex: none; }
+.force-row[data-force="weight"] { --force-color: var(--force-weight); }
+.force-row[data-force="normal"] { --force-color: var(--force-normal); }
+.force-row[data-force="friction"] { --force-color: var(--force-friction); }
+.force-row[data-force="push"] { --force-color: var(--force-push); }
+.force-row[data-force="drag"] { --force-color: var(--force-drag); }
+.force-row[data-force="net"] { --force-color: var(--force-net); padding: 8px 6px; margin-top: 9px; background: #18302b; border: 1px solid #305949; border-radius: 6px; }
+.force-row[data-force="net"] .force-swatch { background: linear-gradient(90deg, var(--force-net) 55%, transparent 55% 68%, var(--force-net) 68%); }
+.component-note { margin: 8px 0 0; color: #e9c799; font-size: .8125rem; line-height: 1.35; }
+.motion-board .transport { grid-column: 1 / -1; min-height: 53px; padding: 0 0 10px; }
+.motion-notice { margin: 0; border-color: #2f4c52; background: #16272c; }
+.motion-notice .notice-icon { background: #254144; color: #a3ecda; }
+.motion-notice p { color: #c7d7df; }
+.motion-challenge { border-top: 1px solid #325055; padding-top: 7px; margin-top: 9px !important; }
+.motion-challenge strong { color: #a8edda; }
+.motion-metrics .metric h3 .icon { color: #7ccdbb; }
+.everyday .dialog-body .guide-card h3 { color: #b4ecdf; }
+.everyday .play-button { background: #95e4d1; border-color: #a4ecdb; color: #102a27; }
+.everyday .play-button:hover { background: #b3f1e2; }
+.everyday .timeline input { --fill: #80d8c4; }
+
+@media (max-width: 1070px) {
+  .everyday-dashboard { grid-template-columns: minmax(245px, 260px) minmax(0, 1fr); }
+  .motion-board { grid-template-columns: minmax(0, 1fr) minmax(155px, 32%); gap: 9px; margin-inline: 10px; }
+  .motion-forces { padding-inline: 9px; }
+}
+@media (max-width: 900px) and (min-width: 801px) {
+  .motion-board { grid-template-columns: minmax(0, 1fr); }
+  .motion-board .transport { grid-row: 2; padding-bottom: 0; }
+  .motion-forces { margin-bottom: 10px; }
+  .force-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+}
+@media (max-width: 800px) {
+  .everyday-dashboard { grid-template-columns: minmax(0, 1fr); }
+  .everyday-results { grid-row: 1; }
+  .motion-jump { display: inline-block; color: #a8edda; font-size: .875rem; margin-top: 8px; }
+  .everyday .experiment-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .motion-stage { height: clamp(345px, 50vw, 405px); }
+}
+@media (max-width: 560px) {
+  .motion-board { grid-template-columns: minmax(0, 1fr); }
+  .motion-stage { height: 337px; }
+  .motion-board .transport { grid-row: 2; padding-bottom: 0; }
+  .motion-forces { margin-bottom: 10px; }
+  .force-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+  .force-row[data-force="net"] { grid-column: 1 / -1; }
+  .motion-metrics .metric-note { overflow-wrap: anywhere; }
+  .everyday .experiment-list { grid-template-columns: minmax(0, 1fr); }
+  .motion-forces .force-intro { margin-bottom: 3px; }
+}

@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d15">
+  <meta name="description" content="Explore how gravity, friction, pushing, and air resistance move everyday objects.">
+  <title>Everyday Physics · Gravity Lab</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="everyday.css">
+  <script src="everyday-physics.js" defer></script>
+  <script src="everyday.js" defer></script>
+</head>
+<body class="everyday">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="e-ramp" viewBox="0 0 24 24"><path d="M3 19h18V7L3 19Z"/><path d="m7 11 4-2.7 2.5 3.7-4 2.7z"/></symbol>
+    <symbol id="e-push" viewBox="0 0 24 24"><path d="M3 19h18m-10-1v-7h7v7M3 13h4m-2-2 2 2-2 2"/></symbol>
+    <symbol id="e-toss" viewBox="0 0 24 24"><path d="M3 18h18M4 14c4-8 8-11 13-6l3 6" stroke-dasharray="2.4 2.6"/><circle cx="12" cy="6" r="2.1"/></symbol>
+    <symbol id="e-drop" viewBox="0 0 24 24"><path d="M3 20h18m-9-7V9m-3 4 3 3 3-3"/><rect x="9.5" y="2.5" width="5" height="5" rx="1"/></symbol>
+    <symbol id="e-speed" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0H4Zm8-2 3-4"/><circle cx="12" cy="15" r="1"/></symbol>
+    <symbol id="e-vector" viewBox="0 0 24 24"><path d="m4 19 15-14m-7 0h7v7M4 14v5h5"/></symbol>
+    <symbol id="e-ruler" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21zM7 12l2.2 2.2M10 9l1.5 1.5M13 6l2.2 2.2"/></symbol>
+    <symbol id="e-orbit" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="11" ry="5.5" transform="rotate(-34 12 12)"/><circle cx="19.3" cy="5.5" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="e-book" viewBox="0 0 24 24"><path d="M12 5.8c-2.7-2.3-6-2.5-9-1.4v14c3-1.1 6.3-.9 9 1.4 2.7-2.3 6.3-2.5 9-1.4v-14c-2.7-1.1-6.3-.9-9 1.4Zm0 0v14"/></symbol>
+    <symbol id="e-sliders" viewBox="0 0 24 24"><path d="M4 7h5m4 0h7M4 17h9m4 0h3"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="e-reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.4 6M4 5v6h6"/></symbol>
+    <symbol id="e-play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="e-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13m7-13v13" stroke-width="2.7"/></symbol>
+    <symbol id="e-step" viewBox="0 0 24 24"><path d="m5.5 5.5 11 6.5-11 6.5Zm13.5 0v13"/></symbol>
+    <symbol id="e-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="e-bulb" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 15.5C8 13.5 5 12.8 5 9a7 7 0 1 1 14 0c0 3.8-3 4.5-3.5 6.5Z"/></symbol>
+    <symbol id="e-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="page-width topbar-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon"><use href="#e-orbit"/></svg></span>Gravity Lab</div>
+      <nav class="lab-nav" aria-label="Physics labs">
+        <a href="index.html">Gravity &amp; relativity</a>
+        <a href="everyday.html" aria-current="page">Everyday physics</a>
+      </nav>
+      <button id="open-motion-guide" class="guide-button" type="button"><svg class="icon"><use href="#e-book"/></svg> How it works</button>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="intro" aria-labelledby="everyday-title">
+      <h1 id="everyday-title">Everyday Physics</h1>
+      <p>See the forces behind familiar motion. Change the setup and watch what happens.</p>
+      <a class="motion-jump" href="#problem-title">Choose a problem or change the setup</a>
+    </section>
+
+    <div class="dashboard everyday-dashboard">
+      <aside class="card settings" aria-labelledby="problem-title">
+        <h2 id="problem-title">Choose a problem</h2>
+        <div class="experiment-list" role="group" aria-label="Choose a physics problem">
+          <button class="experiment active" data-problem="incline" aria-pressed="true" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#e-ramp"/></svg></span>
+            <span class="experiment-copy"><strong>Box on a ramp</strong><small>Gravity and friction on a slope</small></span><span class="selection-mark" aria-hidden="true"></span>
+          </button>
+          <button class="experiment" data-problem="push" aria-pressed="false" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#e-push"/></svg></span>
+            <span class="experiment-copy"><strong>Push a box</strong><small>Applied force and surface grip</small></span><span class="selection-mark" aria-hidden="true"></span>
+          </button>
+          <button class="experiment" data-problem="toss" aria-pressed="false" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#e-toss"/></svg></span>
+            <span class="experiment-copy"><strong>Toss a ball</strong><small>Speed, angle, and gravity</small></span><span class="selection-mark" aria-hidden="true"></span>
+          </button>
+          <button class="experiment" data-problem="drop" aria-pressed="false" type="button">
+            <span class="experiment-icon"><svg class="icon"><use href="#e-drop"/></svg></span>
+            <span class="experiment-copy"><strong>Drop an object</strong><small>Free fall and air resistance</small></span><span class="selection-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="parameters">
+          <div class="section-heading">
+            <h2><svg class="icon"><use href="#e-sliders"/></svg> Initial conditions</h2>
+            <button id="reset-problem" class="text-button" type="button">Reset</button>
+          </div>
+          <div id="motion-fields" class="fields"></div>
+        </div>
+        <p id="setup-note" class="settings-note"></p>
+        <a class="motion-jump" href="#motion-title">Back to the simulation</a>
+      </aside>
+
+      <div class="results everyday-results">
+        <section class="card viewer motion-viewer" aria-labelledby="motion-title">
+          <div class="viewer-header">
+            <div><h2 id="motion-title">Box on a ramp</h2><p>Force arrows update as the object moves.</p></div>
+            <output id="motion-status" class="motion-status" aria-live="off"></output>
+          </div>
+
+          <div class="motion-board">
+            <div id="motion-stage" class="motion-stage">
+              <canvas id="motion-canvas" role="img" aria-label="A box on an angled ramp. The adjacent force list gives each arrow’s size and direction."></canvas>
+              <div class="diagram-options">
+                <label class="diagram-toggle"><input id="show-arrows" type="checkbox" checked> Forces</label>
+                <label id="components-label" class="diagram-toggle"><input id="show-components" type="checkbox"> Weight components</label>
+              </div>
+              <div class="motion-scale" aria-hidden="true"><span id="motion-scale-line"></span><span id="motion-scale-label"></span></div>
+            </div>
+
+            <div class="motion-forces" aria-labelledby="forces-title">
+              <h3 id="forces-title">Forces on the box</h3>
+              <p class="force-intro">1 N is one newton, a unit of force.</p>
+              <dl id="force-list" class="force-list"></dl>
+              <p id="component-note" class="component-note" hidden></p>
+            </div>
+
+            <div class="transport" role="group" aria-label="Playback controls">
+              <div class="transport-buttons">
+                <button id="motion-play" class="play-button" type="button" aria-label="Play" title="Play (Space)"><svg class="icon"><use id="motion-play-icon" href="#e-play"/></svg><span id="motion-play-text">Play</span></button>
+                <button id="motion-restart" class="icon-button" type="button" title="Restart" aria-label="Restart"><svg class="icon"><use href="#e-reset"/></svg></button>
+                <button id="motion-step" class="icon-button" type="button" title="Step forward" aria-label="Step forward"><svg class="icon"><use href="#e-step"/></svg></button>
+              </div>
+              <div class="timeline">
+                <input id="motion-timeline" type="range" min="0" max="1000" value="0" aria-label="Simulation time">
+                <output id="motion-time" for="motion-timeline">0.00 s</output>
+              </div>
+              <label class="speed-select" title="Playback speed">
+                <select id="motion-rate" aria-label="Playback speed">
+                  <option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option>
+                </select><svg class="icon"><use href="#e-chevron"/></svg>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="metrics motion-metrics" aria-label="Motion measurements">
+          <article class="card metric">
+            <h3><svg class="icon"><use href="#e-speed"/></svg> Speed</h3>
+            <p class="metric-value"><span id="motion-speed"></span> <span class="unit">m/s</span></p>
+            <p class="metric-note">How fast the object moves</p>
+          </article>
+          <article class="card metric">
+            <h3><svg class="icon"><use href="#e-vector"/></svg> Acceleration</h3>
+            <p class="metric-value"><span id="motion-acceleration"></span> <span class="unit">m/s²</span></p>
+            <p id="motion-acceleration-note" class="metric-note"></p>
+          </article>
+          <article class="card metric">
+            <h3><svg class="icon"><use href="#e-ruler"/></svg> <span id="motion-distance-title">Distance traveled</span></h3>
+            <p class="metric-value"><span id="motion-distance"></span> <span class="unit">m</span></p>
+            <p id="motion-distance-note" class="metric-note"></p>
+          </article>
+        </section>
+
+        <section class="notice motion-notice" aria-labelledby="motion-notice-title">
+          <div class="notice-icon"><svg class="icon"><use href="#e-bulb"/></svg></div>
+          <div><h2 id="motion-notice-title">Why it moves</h2><p id="motion-explanation"></p><p id="motion-challenge" class="motion-challenge"></p></div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer"><span>Gravity Lab</span><span>Earth gravity · 9.81 m/s²</span></footer>
+  </main>
+
+  <dialog id="motion-guide" aria-labelledby="motion-guide-title">
+    <div class="dialog-header">
+      <h2 id="motion-guide-title">How to read the forces</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="Close guide"><svg class="icon"><use href="#e-close"/></svg></button></form>
+    </div>
+    <div class="dialog-body">
+      <p>Each solid arrow points in the direction of one force. Longer arrows show bigger forces. Arrows start at the center of the object so you can compare them easily.</p>
+      <div class="guide-card"><h3>Gravity and support</h3><p>Gravity pulls straight down. The normal force is the push from the surface, at a right angle to it. A tilted ramp pushes the box upward and sideways.</p></div>
+      <div class="guide-card"><h3>Friction and air resistance</h3><p>Static friction can hold a box still until the downhill pull or push exceeds the surface’s grip. Sliding friction slows the box once it moves. Air resistance grows as a falling object speeds up.</p></div>
+      <div class="guide-card"><h3>Net force</h3><p>The net force is the sum of the other arrows. Its direction tells you which way the object accelerates. Divide net force by mass to find the acceleration.</p></div>
+      <p>On the ramp, turn on <strong>Weight components</strong> to see how gravity divides into a pull along the ramp and a pull into it. The simulation covers motion up to the end of the ramp or the moment before impact.</p>
+    </div>
+  </dialog>
+</body>
+</html>
